@@ -1,0 +1,91 @@
+% fig1_menger_cut_v4.tex -- Menger certificate, native full-text-width, VECTOR.
+% v4 adds (per the revised design): essential-core vs interchangeable cut members
+% (solid vs dashed orange border), approved-drug-target markers on C3 and
+% SERPING1, and a marker legend. Pure TikZ (vector); use WITHOUT resizebox:
+%   \input{figures/fig1_menger_cut_v4.tex}
+% Requires tikz libs: positioning, arrows.meta, backgrounds, calc.
+\providecolor{okOrange}{RGB}{230,159,0}
+\providecolor{okSky}{RGB}{86,180,233}
+\providecolor{okPurple}{RGB}{204,121,167}
+\providecolor{okTeal}{RGB}{68,170,153}
+
+\begin{tikzpicture}[
+  x=0.9cm,y=1cm,
+  font=\footnotesize,
+  line cap=round, line join=round,
+  nd/.style={rounded corners=2pt, line width=0.5pt, fill=white,
+             draw=okGray!60, text=black!82, minimum width=10.5mm,
+             minimum height=4.7mm, inner xsep=2pt, inner ysep=0.5pt},
+  src/.style={nd, fill=okGreen!85, draw=okGreen!55!black, text=white, font=\footnotesize\bfseries},
+  snk/.style={nd, fill=okBlue!88,  draw=okBlue!55!black,  text=white, font=\footnotesize\bfseries},
+  cut/.style={nd, fill=okVermillion!92, draw=okVermillion!45!black, text=white,
+              font=\footnotesize\bfseries, line width=1.1pt, minimum width=12mm},
+  cutdash/.style={cut, dash pattern=on 2.2pt off 1.5pt},
+  mid/.style={nd},
+  rail/.style={line width=2.4pt, opacity=0.40, -{Stealth[length=4.5pt]}},
+  drug/.style={circle, fill=okBlue, draw=okBlue!55!black, line width=0.4pt,
+               text=white, font=\tiny\bfseries, inner sep=0pt, minimum size=3.4mm}
+]
+
+\def\xS{0.55}\def\xC{3.35}\def\xT{16.9}
+\def\rowsep{1.12}\def\bandtop{0.66}\def\bandbot{-5.92}
+
+% vertical cut plane (the curtain every route crosses once)
+\begin{scope}[on background layer]
+  \fill[okVermillion!10, rounded corners=4pt] (\xC-0.95,\bandbot) rectangle (\xC+0.95,\bandtop);
+  \draw[okVermillion!55, line width=0.8pt, dash pattern=on 2pt off 2pt, rounded corners=4pt]
+       (\xC-0.95,\bandbot) rectangle (\xC+0.95,\bandtop);
+\end{scope}
+
+% ---- nodes: source -> CUT (aligned) -> evenly spaced intermediates -> sink ----
+% essential core (solid): APOD, C3, SERPING1, CST3 ; interchangeable (dashed): C4A, C2
+\node[src](s0)at(\xS,0){C1S}; \node[cutdash](c0)at(\xC,0){C4A};
+\node[mid](m0a)at(4.65,0){TNXB}; \node[mid](m0b)at(7.39,0){VCAN};
+\node[mid](m0c)at(10.13,0){CD44}; \node[mid](m0d)at(12.86,0){ICAM2};
+\node[mid](m0e)at(15.6,0){ICAM1}; \node[snk](t0)at(\xT,0){VWF};
+
+\node[src](s1)at(\xS,-1.12){C1QB}; \node[cut](c1)at(\xC,-1.12){APOD};
+\node[mid](m1a)at(10.13,-1.12){APOC3}; \node[snk](t1)at(\xT,-1.12){FGA};
+
+\node[src](s2)at(\xS,-2.24){C1R}; \node[cut](c2)at(\xC,-2.24){C3};
+\node[snk](t2)at(\xT,-2.24){F2};
+
+\node[src](s3)at(\xS,-3.36){C1QA}; \node[cutdash](c3)at(\xC,-3.36){C2};
+\node[mid](m3a)at(4.65,-3.36){CFI}; \node[mid](m3b)at(10.13,-3.36){C4BPA};
+\node[mid](m3c)at(15.6,-3.36){PROS1}; \node[snk](t3)at(\xT,-3.36){FGA};
+
+\node[src](s4)at(\xS,-4.48){C1QC}; \node[cut](c4)at(\xC,-4.48){SERPING1};
+\node[mid](m4a)at(10.13,-4.48){SERPINC1}; \node[snk](t4)at(\xT,-4.48){F2};
+
+\node[src](s5)at(\xS,-5.6){CTSL}; \node[cut](c5)at(\xC,-5.6){CST3};
+\node[mid](m5a)at(10.13,-5.6){APOA1}; \node[snk](t5)at(\xT,-5.6){F2};
+
+% ---- approved-drug-target markers (C3, SERPING1) ----
+\node[drug] at ([xshift=-0.6mm,yshift=-0.6mm]c2.north east) {$+$};
+\node[drug] at ([xshift=-0.6mm,yshift=-0.6mm]c4.north east) {$+$};
+
+% ---- six equalized parallel rails, faint distinct tints (behind beads) ----
+\begin{scope}[on background layer]
+  \draw[rail, okBlue]      (s0.east) -- (t0.west);
+  \draw[rail, okOrange]    (s1.east) -- (t1.west);
+  \draw[rail, okGreen]     (s2.east) -- (t2.west);
+  \draw[rail, okPurple]    (s3.east) -- (t3.west);
+  \draw[rail, okSky]       (s4.east) -- (t4.west);
+  \draw[rail, okTeal]      (s5.east) -- (t5.west);
+\end{scope}
+
+% ---- headers ----
+\node[font=\small\bfseries, text=okVermillion!72!black] at (\xC,\bandtop+0.92) {minimum vertex cut, $\kappa(S,T)=6$};
+\node[anchor=west, font=\small\bfseries, text=okGreen!55!black] at (\xS-0.42,\bandtop+0.34) {SOURCES $S$};
+\node[anchor=east, font=\small\bfseries, text=okBlue!75!black]  at (\xT+0.42,\bandtop+0.34) {SINKS $T$};
+
+% ---- marker legend (below the diagram) ----
+\def\ly{-6.78}
+\node[cut, minimum width=6mm, minimum height=3.4mm, scale=0.9] (lg1) at (1.0,\ly) {};
+\node[anchor=west, font=\scriptsize, text=black!75] at ([xshift=1mm]lg1.east) {essential core (all 12 cuts)};
+\node[cutdash, minimum width=6mm, minimum height=3.4mm, scale=0.9] (lg2) at (8.7,\ly) {};
+\node[anchor=west, font=\scriptsize, text=black!75] at ([xshift=1mm]lg2.east) {interchangeable position};
+\node[drug] (lg3) at (14.9,\ly) {$+$};
+\node[anchor=west, font=\scriptsize, text=black!75] at ([xshift=1mm]lg3.east) {approved-drug target};
+
+\end{tikzpicture}

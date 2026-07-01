@@ -1,0 +1,8 @@
+metric,estimate,ci_lo,ci_hi
+C_WHO,0.61,0.49,0.71
+C_WHO_plus_PC1,0.70,0.60,0.80
+delta_C,0.09,0.00,0.20
+P_delta_gt_0,0.98,,
+PC1_hazard_ratio,1.31,1.00,1.72
+n,103,,
+deaths,19,,

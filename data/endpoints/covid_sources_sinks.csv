@@ -1,0 +1,14 @@
+protein,role,description
+C1QA,source,classical complement C1q
+C1QB,source,classical complement C1q
+C1QC,source,classical complement C1q
+C1R,source,classical complement C1r
+C1S,source,classical complement C1s
+MASP2,source,lectin pathway protease
+CTSL,source,cathepsin L proteolytic entry
+F2,sink,prothrombin (coagulation)
+FGA,sink,fibrinogen alpha
+FGB,sink,fibrinogen beta
+FGG,sink,fibrinogen gamma
+VWF,sink,von Willebrand factor
+SAA1,sink,serum amyloid A (acute phase)

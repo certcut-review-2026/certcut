@@ -1,0 +1,11 @@
+protein,role,description
+TGFB1,source,TGF-beta ligand
+TGFB2,source,TGF-beta ligand
+TGFB3,source,TGF-beta ligand
+LOX,sink,lysyl oxidase
+LOXL1,sink,lysyl oxidase-like 1
+LOXL2,sink,lysyl oxidase-like 2
+PLOD2,sink,lysyl hydroxylase 2
+P4HA1,sink,prolyl 4-hydroxylase
+P4HA2,sink,prolyl 4-hydroxylase
+SERPINH1,sink,HSP47 collagen chaperone

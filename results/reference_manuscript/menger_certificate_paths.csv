@@ -1,0 +1,7 @@
+path_index,route,cut_protein
+1,C1R -> C3 -> F2,C3
+2,C1QB -> APOD -> APOB -> FGA,APOD
+3,CTSL -> CST3 -> APOA1 -> F2,CST3
+4,C1QB -> C1QA -> C1QC -> SERPING1 -> SERPINC1 -> F2,SERPING1
+5,C1S -> C4A -> TNXB -> VCAN -> CD44 -> ICAM2 -> ICAM1 -> VWF,C4A
+6,C1R -> C1QB -> C1QA -> C1QC -> C2 -> CFI -> C4BPA -> PROS1 -> FGA,C2

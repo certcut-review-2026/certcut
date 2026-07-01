@@ -1,0 +1,7 @@
+protein,tier,drug_or_mechanism
+C3,strict,pegcetacoplan / AMY-101 (anti-C3)
+C5,strict,eculizumab / ravulizumab / zilucoplan (anti-C5)
+C5AR1,strict,avdoralimab (anti-C5aR1)
+SERPING1,strict,C1-esterase inhibitor (conestat alfa)
+SERPINC1,strict,antithrombin (heparin mechanism)
+PLAT,strict,alteplase / tPA (fibrinolysis)

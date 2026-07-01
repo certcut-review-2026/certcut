@@ -1,0 +1,9 @@
+metric,value
+background_nodes,989
+complement_annotation_size,34
+cut_complement_hits,4
+fold_enrichment,19.4
+hypergeometric_p,1.671e-05
+degree_matched_permutation_p,5.000e-05
+permutation_B,20000
+permutation_seed,20260523

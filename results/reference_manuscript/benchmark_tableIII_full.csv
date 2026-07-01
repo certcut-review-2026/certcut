@@ -1,0 +1,14 @@
+method,family,implemented,shown_in_display_table,hits,precision_at_k,recovered,p_deg,p_axis,p_axis+path,status
+CertCut (ours),protected-terminal vertex cut,yes,yes,2,0.333,C3;SERPING1,0.0007,0.0161,0.0004,computed
+Bang edge cut,edge cut,yes,yes,2,0.333,C3;SERPING1,0.0028,0.0474,0.0007,computed
+Betweenness,centrality,yes,yes,1,0.167,SERPING1,0.0561,0.2093,0.0118,computed
+RWR,diffusion,yes,yes,0,0.0,,,,,computed
+DIAMOnD,disease module,yes,yes,0,0.0,,,,,computed
+PageRank,centrality,yes,yes,0,0.0,,,,,computed
+Degree,centrality,yes,yes,0,0.0,,,,,computed
+Bang edge cut (as-published),edge cut,no,no,0,0.0,,,,,reference_documented
+Eigenvector,centrality,no,no,0,0.0,,,,,reference_documented
+Diff. expr |t|,differential expression,no,no,0,0.0,,,,,reference_documented
+Controllability,target control,no,no,0,0.0,,,,,reference_documented
+DOMINO,disease module,no,no,0,0.0,,,,,reference_documented
+Random walk (restart 0.5),diffusion,no,no,0,0.0,,,,,reference_documented

@@ -1,0 +1,7 @@
+protein,smd,p_value,direction,note
+SERPING1,1.25,0.00037,up,reported SMD and p in CoViMAPP meta-analysis
+C2,0.55,0.00055,up,reported SMD and p in CoViMAPP meta-analysis
+C3,,,up,complement member elevated in COVID-19 vs control (direction reported)
+C4A,,,up,complement member elevated in COVID-19 vs control (direction reported)
+APOD,,,down,apolipoprotein decreased in severe disease (direction reported)
+CST3,,,na,not among reported significant set

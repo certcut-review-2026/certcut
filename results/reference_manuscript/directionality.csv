@@ -1,0 +1,4 @@
+variant,kappa,cut
+undirected (primary),6,APOD;C2;C3;C4A;CST3;SERPING1
+curated-arc oriented,6,APOD;C2;C3;C4A;CST3;SERPING1  (unchanged)
+fully oriented,2,C5;SERPINC1  (orientation-resolver-dependent; pair not interpreted as a fixed biological result)

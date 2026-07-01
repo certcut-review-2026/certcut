@@ -1,0 +1,6 @@
+network,kappa,representative_blocking_set,invariant_core,reproduction
+STRING 0.70,9,APOD;C2;C3;C4A;CFH;CLU;CST3;F12;SERPING1,APOD;C3;CLU;CST3;F12;SERPING1,reproduced_from_shipped_files
+STRING 0.75,6,APOD;C2;C3;C4A;CST3;SERPING1,APOD;C3;CST3;SERPING1,reproduced_from_shipped_files
+STRING 0.85,3,C3;CST3;SERPING1,C3,reproduced_from_shipped_files
+STRING exp/db,5,C2;C3;CST3;F12;SERPING1,C3;F12,documented_reference_multidb_not_redistributed
+BioGRID only,167,Dense; nonspecific; housekeeping/structural,n/a,documented_reference_multidb_not_redistributed

@@ -1,0 +1,11 @@
+# Exact environment used for the manuscript analyses (Python 3.10).
+# Install with:  pip install -r requirements.txt
+networkx==3.4.2
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+matplotlib==3.10.9
+# Optional, for the unit tests:
+pytest>=7.0
+# Optional, only for the exploratory prognostic analysis (scripts/12):
+lifelines==0.30.0

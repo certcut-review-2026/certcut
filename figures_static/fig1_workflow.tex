@@ -1,0 +1,146 @@
+% fig0_pipeline.tex -- clean aligned BIBM/IEEE workflow figure
+
+\providecommand{\pipebadge}[2]{%
+  \tikz[baseline=(b.base)]{%
+    \node[
+      circle,
+      fill=#1!85!black,
+      text=white,
+      inner sep=0pt,
+      minimum size=4.7mm,
+      font=\sffamily\bfseries\scriptsize
+    ](b){#2};%
+  }%
+}
+
+\providecommand{\pipeheader}[3]{%
+  \begin{tabular}{@{}c@{\hspace{0.45em}}l@{}}
+    \pipebadge{#1}{#2} &
+    {\color{#1!85!black}\sffamily\bfseries\footnotesize\strut #3}
+  \end{tabular}%
+  \par\vspace{2.2pt}%
+}
+
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    box/.style={
+      rounded corners=2.5pt,
+      line width=0.55pt,
+      fill=white,
+      inner xsep=5.2pt,
+      inner ysep=5.0pt,
+      align=left,
+      text width=38mm,
+      minimum height=24mm
+    },
+    widebox/.style={
+      rounded corners=2.5pt,
+      line width=0.55pt,
+      fill=white,
+      inner xsep=5.2pt,
+      inner ysep=5.0pt,
+      align=left,
+      text width=48mm,
+      minimum height=24mm
+    },
+    arrow/.style={
+      -{Stealth[length=2.3mm,width=2.0mm]},
+      draw=black!55,
+      line width=0.7pt,
+      shorten <=2pt,
+      shorten >=2pt
+    }
+  ]
+
+  % Coordinates
+  \def\xA{0}
+  \def\xB{4.85}
+  \def\xC{9.70}
+  \def\xD{14.55}
+  \def\yTop{0}
+  \def\yBot{-3.15}
+
+  % ===================== top row =====================
+  \node[box, draw=okBlue!75!black, fill=okBlue!6] (s1) at (\xA,\yTop) {%
+    \pipeheader{okBlue}{1}{COHORT}
+    Overmyer et al.\ 2021\\
+    102 cases, 23 controls\\
+    plasma proteomics\\
+    \emph{real controls}
+  };
+
+  \node[box, draw=okSky!75!black, fill=okSky!8] (s2) at (\xB,\yTop) {%
+    \pipeheader{okSky}{2}{NETWORK}
+    STRING combined score $\geq 0.75$\\
+    undirected giant component\\
+    989 nodes, 6{,}328 edges
+  };
+
+  \node[box, draw=okOrange!80!black, fill=okOrange!9] (s3) at (\xC,\yTop) {%
+    \pipeheader{okOrange}{3}{SOURCE / SINK}
+    $S$: 7 complement initiators\\
+    $T$: coagulation and\\
+    acute-phase effectors\\
+    \emph{biologically defined}
+  };
+
+  \node[box, draw=okVermillion!80!black, fill=okVermillion!7] (s4) at (\xD,\yTop) {%
+    \pipeheader{okVermillion}{4}{CERTCUT}
+    node-split transform\\
+    max-flow / min-cut\\
+    sources and sinks protected\\
+    exact blocking set
+  };
+
+  % ===================== bottom row =====================
+  \node[box, draw=okPurple!75!black, fill=okPurple!7] (s5) at (\xD,\yBot) {%
+    \pipeheader{okPurple}{5}{OPTIMALITY}
+    $\kappa(S,T)=6$\\
+    certified by six\\
+    vertex-disjoint paths\\
+    \emph{provably minimal}
+  };
+
+  \node[widebox, draw=okVermillion!80!black, fill=okVermillion!7] (s6) at (\xB+2.425,\yBot) {%
+    \pipeheader{okVermillion}{6}{BLOCKING SET}
+    APOD, C2, C3, C4A, CST3, SERPING1\\
+    topology-only result\\
+    independent of differential expression
+  };
+
+  \node[box, draw=okGreen!75!black, fill=okGreen!7] (s7) at (\xA,\yBot) {%
+    \pipeheader{okGreen}{7}{\shortstack[l]{ROBUSTNESS /\\[-1pt]CORROBORATION}}
+    threshold 0.70--0.85\\
+    dense nets $\kappa\approx170$\\
+    complement $19.4\times$\\
+    two approved-drug targets
+  };
+
+  % ===================== top color rules =====================
+  \def\toprule#1#2{%
+    \draw[
+      #2!82!black,
+      line width=1.0pt,
+      line cap=round
+    ]
+    ([xshift=4pt,yshift=-3pt]#1.north west) --
+    ([xshift=-4pt,yshift=-3pt]#1.north east);
+  }
+
+  \toprule{s1}{okBlue}
+  \toprule{s2}{okSky}
+  \toprule{s3}{okOrange}
+  \toprule{s4}{okVermillion}
+  \toprule{s5}{okPurple}
+  \toprule{s6}{okVermillion}
+  \toprule{s7}{okGreen}
+
+  % ===================== workflow arrows =====================
+  \draw[arrow] (s1.east) -- (s2.west);
+  \draw[arrow] (s2.east) -- (s3.west);
+  \draw[arrow] (s3.east) -- (s4.west);
+  \draw[arrow] (s4.south) -- (s5.north);
+  \draw[arrow] (s5.west) -- (s6.east);
+  \draw[arrow] (s6.west) -- (s7.east);
+
+\end{tikzpicture}

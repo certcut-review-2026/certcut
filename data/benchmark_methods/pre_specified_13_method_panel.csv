@@ -1,0 +1,14 @@
+method,family,implemented,shown_in_display_table
+CertCut (ours),protected-terminal vertex cut,yes,yes
+Bang edge cut,edge cut,yes,yes
+Betweenness,centrality,yes,yes
+RWR,diffusion,yes,yes
+DIAMOnD,disease module,yes,yes
+PageRank,centrality,yes,yes
+Degree,centrality,yes,yes
+Bang edge cut (as-published),edge cut,no,no
+Eigenvector,centrality,no,no
+Diff. expr |t|,differential expression,no,no
+Controllability,target control,no,no
+DOMINO,disease module,no,no
+Random walk (restart 0.5),diffusion,no,no
